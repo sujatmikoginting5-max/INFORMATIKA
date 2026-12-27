@@ -1,0 +1,1290 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bab 1: Informatika dan Kemampuan Umum | SMA Negeri 1 Delitua</title>
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+              900: '#312e81',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    /* Custom subtle range slider styling */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 8px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #4f46e5;
+      cursor: pointer;
+      border: 3px solid #fff;
+      box-shadow: 0 2px 6px rgba(79, 70, 229, 0.4);
+      transition: transform 0.15s ease;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #4f46e5;
+      cursor: pointer;
+      border: 3px solid #fff;
+      box-shadow: 0 2px 6px rgba(79, 70, 229, 0.4);
+    }
+    .fade-in {
+      animation: fadeIn 0.3s ease-in-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-indigo-100 selection:text-indigo-900">
+
+  <!-- Navigasi Utama (Sticky) -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <button onclick="navigateTo('beranda')" class="flex items-center gap-2.5 text-left focus:outline-none focus:ring-2 focus:ring-indigo-500 rounded-xl p-1" aria-label="Kembali ke Beranda">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 to-emerald-500 text-white flex items-center justify-center font-bold shadow-sm">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 3.104v5.714a2.25 2.25 0 01-.659 1.591L5 14.5M9.75 3.104c-.251.023-.501.05-.75.082m.75-.082a24.301 24.301 0 014.5 0m0 0v5.714c0 .597.237 1.17.659 1.591L19.8 15.3M14.25 3.104c.251.023.501.05.75.082M19.8 15.3l-1.57.393A9.065 9.065 0 0112 15a9.065 9.065 0 00-6.23-.693L5 14.5m14.8.8l1.402 1.402c1.232 1.232.65 3.318-1.067 3.611A48.309 48.309 0 0112 21c-2.773 0-5.491-.235-8.135-.687-1.718-.293-2.3-2.379-1.067-3.61L5 14.5" />
+          </svg>
+        </div>
+        <div class="hidden sm:block leading-tight">
+          <div class="text-sm font-bold text-slate-900">Informatika • Kelas X</div>
+          <div class="text-[11px] font-medium text-slate-500">SMA Negeri 1 Delitua</div>
+        </div>
+      </button>
+
+      <!-- Tab Navigasi Utama -->
+      <nav class="flex items-center gap-1 sm:gap-2 overflow-x-auto py-1" aria-label="Navigasi Pembelajaran">
+        <button data-nav="beranda" onclick="navigateTo('beranda')" class="nav-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all whitespace-nowrap">
+          1. Beranda
+        </button>
+        <button data-nav="materi" onclick="navigateTo('materi')" class="nav-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all whitespace-nowrap">
+          2. Pemantik & Materi
+        </button>
+        <button data-nav="simulasi" onclick="navigateTo('simulasi')" class="nav-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all whitespace-nowrap">
+          3. Lab Simulasi
+        </button>
+        <button data-nav="evaluasi" onclick="navigateTo('evaluasi')" class="nav-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all whitespace-nowrap">
+          4. Kuis & Refleksi
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Konten Utama -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+    <!-- ==================== 1. HALAMAN AWAL (BERANDA / HERO) ==================== -->
+    <section id="sec-beranda" class="fade-in space-y-8">
+      <!-- Hero Banner -->
+      <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-indigo-700 via-indigo-600 to-emerald-600 text-white shadow-xl p-6 sm:p-10 lg:p-12">
+        <div class="absolute -right-16 -top-16 w-64 h-64 bg-white/10 rounded-full blur-2xl pointer-events-none"></div>
+        <div class="absolute -left-16 -bottom-16 w-64 h-64 bg-amber-300/20 rounded-full blur-2xl pointer-events-none"></div>
+
+        <div class="relative z-10 max-w-3xl space-y-5">
+          <div class="inline-flex flex-wrap items-center gap-2">
+            <span class="px-3 py-1 rounded-full bg-white/20 backdrop-blur-sm text-xs font-semibold tracking-wide">
+              Informatika • Kelas X / Fase E / Ganjil
+            </span>
+            <span class="px-3 py-1 rounded-full bg-amber-400/90 text-slate-900 text-xs font-bold">
+              TP 2025/2026
+            </span>
+          </div>
+
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight">
+            Bab 1: Informatika dan Kemampuan Umum
+          </h1>
+          <p class="text-indigo-100 text-sm sm:text-base lg:text-lg leading-relaxed">
+            Pembelajaran interaktif berbasis <em>Deep Learning</em> untuk membekali kamu dengan keterampilan abad 21: bekerja efektif dalam kelompok, berpikir komputasional, dan berkomunikasi secara visual maupun verbal.
+          </p>
+
+          <!-- Identitas Sekolah & Guru (Wajib Tampil Jelas) -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+            <div class="flex items-center gap-3 bg-white/15 backdrop-blur-sm border border-white/20 rounded-2xl p-3.5">
+              <div class="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center text-lg" aria-hidden="true">🏫</div>
+              <div>
+                <div class="text-[11px] uppercase tracking-wider text-indigo-100 font-semibold">Satuan Pendidikan</div>
+                <div class="text-sm sm:text-base font-bold text-white">SMA Negeri 1 Delitua</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-3 bg-white/15 backdrop-blur-sm border border-white/20 rounded-2xl p-3.5">
+              <div class="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center text-lg" aria-hidden="true">👨‍🏫</div>
+              <div>
+                <div class="text-[11px] uppercase tracking-wider text-indigo-100 font-semibold">Guru Penyusun</div>
+                <div class="text-sm sm:text-base font-bold text-white">Sujatmiko Ginting, S.Kom</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-3">
+            <button onclick="navigateTo('materi')" class="inline-flex items-center gap-2.5 bg-white text-indigo-700 hover:bg-amber-300 hover:text-slate-900 font-bold px-6 py-3.5 rounded-2xl shadow-lg transition-all transform hover:-translate-y-0.5 focus:outline-none focus:ring-4 focus:ring-white/40">
+              <span>Mulai Belajar Interaktif</span>
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ringkasan Tujuan Pembelajaran -->
+      <div class="space-y-4">
+        <div class="flex items-center justify-between">
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Tujuan Pembelajaran (TP)</h2>
+          <span class="text-xs font-semibold text-indigo-700 bg-indigo-50 px-3 py-1 rounded-full border border-indigo-100">Fase E • Alokasi 2 JP+</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm hover:shadow-md transition-shadow">
+            <div class="w-11 h-11 rounded-2xl bg-indigo-100 text-indigo-700 flex items-center justify-center text-xl mb-3" aria-hidden="true">🤝</div>
+            <h3 class="font-bold text-slate-900 mb-1.5">Bekerja dalam Kelompok</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Mengidentifikasi pentingnya kolaborasi, merencanakan pembagian peran secara adil, dan memanfaatkan alat kolaborasi digital.
+            </p>
+          </div>
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm hover:shadow-md transition-shadow">
+            <div class="w-11 h-11 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-xl mb-3" aria-hidden="true">🧠</div>
+            <h3 class="font-bold text-slate-900 mb-1.5">Berpikir Komputasional</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Menerapkan dekomposisi, pengenalan pola, abstraksi, dan algoritma untuk menyelesaikan masalah sehari-hari secara logis.
+            </p>
+          </div>
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm hover:shadow-md transition-shadow">
+            <div class="w-11 h-11 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center text-xl mb-3" aria-hidden="true">🎨</div>
+            <h3 class="font-bold text-slate-900 mb-1.5">Komunikasi Visual & Verbal</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Mengomunikasikan ide dan hasil kerja secara efektif menggunakan infografis, presentasi, atau artefak komputasional.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Petunjuk Penggunaan (4 Langkah Belajar) -->
+      <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+        <h2 class="text-lg sm:text-xl font-bold text-slate-900 mb-5 flex items-center gap-2">
+          <span class="text-indigo-600">🧭</span> Petunjuk Penggunaan (4 Langkah Belajar)
+        </h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
+            <div class="w-7 h-7 rounded-full bg-indigo-600 text-white text-xs font-bold flex items-center justify-center mb-2.5">1</div>
+            <h3 class="font-semibold text-slate-900 text-sm mb-1">Jawab Pemantik</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">Klik kartu pertanyaan pemantik untuk mengaktifkan pengetahuan awalmu.</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
+            <div class="w-7 h-7 rounded-full bg-emerald-600 text-white text-xs font-bold flex items-center justify-center mb-2.5">2</div>
+            <h3 class="font-semibold text-slate-900 text-sm mb-1">Pahami 3 Pilar</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">Pelajari ringkasan materi esensial tentang kolaborasi, CT, dan komunikasi.</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
+            <div class="w-7 h-7 rounded-full bg-amber-500 text-white text-xs font-bold flex items-center justify-center mb-2.5">3</div>
+            <h3 class="font-semibold text-slate-900 text-sm mb-1">Eksplorasi Simulasi</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">Ubah slider & tombol di 3 Lab Simulasi untuk melihat hubungan sebab-akibat.</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
+            <div class="w-7 h-7 rounded-full bg-slate-800 text-white text-xs font-bold flex items-center justify-center mb-2.5">4</div>
+            <h3 class="font-semibold text-slate-900 text-sm mb-1">Kuis & Refleksi</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">Uji pemahamanmu (KKTP: 75) dan isi catatan refleksi diri secara jujur.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. PERTANYAAN PEMANTIK & MATERI ESENSIAL ==================== -->
+    <section id="sec-materi" class="hidden fade-in space-y-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Langkah 2</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Pertanyaan Pemantik & Materi Esensial</h2>
+          <p class="text-sm text-slate-600 mt-1">Pilih salah satu jawaban cepat pada kartu pemantik untuk mendapatkan umpan balik langsung.</p>
+        </div>
+        <button onclick="navigateTo('simulasi')" class="self-start sm:self-auto px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold transition-colors">
+          Lanjut ke Lab Simulasi →
+        </button>
+      </div>
+
+      <!-- 3 Kartu Pertanyaan Pemantik Interaktif -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        <!-- Kartu 1 -->
+        <div class="bg-white rounded-3xl p-5 border border-slate-200 shadow-sm flex flex-col justify-between space-y-4">
+          <div class="space-y-2.5">
+            <span class="inline-block px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 text-[11px] font-bold">Pemantik 1</span>
+            <h3 class="font-bold text-slate-900 text-sm sm:text-base leading-snug">
+              Teknologi apa saja yang kalian gunakan sejak bangun tidur sampai ke sekolah? Apakah semua itu termasuk informatika?
+            </h3>
+          </div>
+          <div class="space-y-2">
+            <button onclick="answerPemantik(1, 'ya')" class="w-full text-left px-3.5 py-2.5 rounded-xl border border-slate-200 hover:border-indigo-400 hover:bg-indigo-50/50 text-xs sm:text-sm font-medium transition-all">
+              A. Ya, termasuk alarm HP, peta digital, dan aplikasi pesan.
+            </button>
+            <button onclick="answerPemantik(1, 'tidak')" class="w-full text-left px-3.5 py-2.5 rounded-xl border border-slate-200 hover:border-amber-400 hover:bg-amber-50/50 text-xs sm:text-sm font-medium transition-all">
+              B. Tidak, hanya komputer di laboratorium sekolah saja.
+            </button>
+            <div id="fb-pemantik-1" class="hidden p-3 rounded-xl text-xs leading-relaxed"></div>
+          </div>
+        </div>
+
+        <!-- Kartu 2 -->
+        <div class="bg-white rounded-3xl p-5 border border-slate-200 shadow-sm flex flex-col justify-between space-y-4">
+          <div class="space-y-2.5">
+            <span class="inline-block px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-[11px] font-bold">Pemantik 2</span>
+            <h3 class="font-bold text-slate-900 text-sm sm:text-base leading-snug">
+              Apakah informatika hanya tentang belajar komputer dan coding? Mengapa iya atau tidak?
+            </h3>
+          </div>
+          <div class="space-y-2">
+            <button onclick="answerPemantik(2, 'ya')" class="w-full text-left px-3.5 py-2.5 rounded-xl border border-slate-200 hover:border-amber-400 hover:bg-amber-50/50 text-xs sm:text-sm font-medium transition-all">
+              A. Iya, informatika hanya fokus pada bahasa pemrograman.
+            </button>
+            <button onclick="answerPemantik(2, 'tidak')" class="w-full text-left px-3.5 py-2.5 rounded-xl border border-slate-200 hover:border-emerald-400 hover:bg-emerald-50/50 text-xs sm:text-sm font-medium transition-all">
+              B. Tidak, juga tentang cara berpikir, data, kolaborasi, dan etika.
+            </button>
+            <div id="fb-pemantik-2" class="hidden p-3 rounded-xl text-xs leading-relaxed"></div>
+          </div>
+        </div>
+
+        <!-- Kartu 3 -->
+        <div class="bg-white rounded-3xl p-5 border border-slate-200 shadow-sm flex flex-col justify-between space-y-4">
+          <div class="space-y-2.5">
+            <span class="inline-block px-2.5 py-1 rounded-full bg-amber-50 text-amber-700 text-[11px] font-bold">Pemantik 3</span>
+            <h3 class="font-bold text-slate-900 text-sm sm:text-base leading-snug">
+              Pernahkah kalian menyelesaikan masalah dengan bantuan teknologi? Kemampuan apa yang digunakan?
+            </h3>
+          </div>
+          <div class="space-y-2">
+            <button onclick="answerPemantik(3, 'komputasi')" class="w-full text-left px-3.5 py-2.5 rounded-xl border border-slate-200 hover:border-indigo-400 hover:bg-indigo-50/50 text-xs sm:text-sm font-medium transition-all">
+              A. Berpikir logis, mencari informasi valid, & merencanakan solusi.
+            </button>
+            <button onclick="answerPemantik(3, 'asal')" class="w-full text-left px-3.5 py-2.5 rounded-xl border border-slate-200 hover:border-amber-400 hover:bg-amber-50/50 text-xs sm:text-sm font-medium transition-all">
+              B. Cukup menyalin jawaban dari internet tanpa membaca ulang.
+            </button>
+            <div id="fb-pemantik-3" class="hidden p-3 rounded-xl text-xs leading-relaxed"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ringkasan Materi Inti (3 Pilar) -->
+      <div class="space-y-4 pt-2">
+        <h3 class="text-xl font-bold text-slate-900">Ringkasan Materi Inti: 3 Pilar Kemampuan Umum</h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <!-- Pilar 1 -->
+          <div class="bg-gradient-to-b from-indigo-50 to-white rounded-3xl p-6 border border-indigo-100 shadow-sm space-y-3">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-bold">1</div>
+              <h4 class="font-bold text-indigo-950">Bekerja dalam Kelompok</h4>
+            </div>
+            <ul class="space-y-2 text-sm text-slate-700">
+              <li class="flex gap-2"><span class="text-indigo-600 font-bold">•</span><span><strong>Perencanaan:</strong> Menentukan tujuan bersama, jadwal, dan target/checkpoint.</span></li>
+              <li class="flex gap-2"><span class="text-indigo-600 font-bold">•</span><span><strong>Pembagian Peran:</strong> Setiap anggota punya tanggung jawab jelas & adil.</span></li>
+              <li class="flex gap-2"><span class="text-indigo-600 font-bold">•</span><span><strong>Komunikasi Efektif:</strong> Aktif berdiskusi dan menghargai perbedaan ide.</span></li>
+              <li class="flex gap-2"><span class="text-indigo-600 font-bold">•</span><span><strong>Alat Digital:</strong> Google Docs/Slides, Miro, atau Canva untuk kolaborasi.</span></li>
+            </ul>
+          </div>
+
+          <!-- Pilar 2 -->
+          <div class="bg-gradient-to-b from-emerald-50 to-white rounded-3xl p-6 border border-emerald-100 shadow-sm space-y-3">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-bold">2</div>
+              <h4 class="font-bold text-emerald-950">Berpikir Komputasional</h4>
+            </div>
+            <ul class="space-y-2 text-sm text-slate-700">
+              <li class="flex gap-2"><span class="text-emerald-600 font-bold">•</span><span><strong>Dekomposisi:</strong> Memecah masalah besar menjadi bagian-bagian kecil.</span></li>
+              <li class="flex gap-2"><span class="text-emerald-600 font-bold">•</span><span><strong>Pengenalan Pola:</strong> Menemukan kesamaan atau kecenderungan masalah.</span></li>
+              <li class="flex gap-2"><span class="text-emerald-600 font-bold">•</span><span><strong>Abstraksi:</strong> Menyaring informasi penting & mengabaikan detail tidak perlu.</span></li>
+              <li class="flex gap-2"><span class="text-emerald-600 font-bold">•</span><span><strong>Algoritma:</strong> Menyusun langkah penyelesaian yang runtut dan logis.</span></li>
+            </ul>
+          </div>
+
+          <!-- Pilar 3 -->
+          <div class="bg-gradient-to-b from-amber-50 to-white rounded-3xl p-6 border border-amber-100 shadow-sm space-y-3">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-amber-500 text-white flex items-center justify-center font-bold">3</div>
+              <h4 class="font-bold text-amber-950">Komunikasi Visual & Verbal</h4>
+            </div>
+            <ul class="space-y-2 text-sm text-slate-700">
+              <li class="flex gap-2"><span class="text-amber-600 font-bold">•</span><span><strong>Infografis & Poster:</strong> Menyajikan data secara ringkas, visual, dan menarik.</span></li>
+              <li class="flex gap-2"><span class="text-amber-600 font-bold">•</span><span><strong>Hierarki Visual:</strong> Judul jelas, kontras warna baik, dan tidak penuh teks.</span></li>
+              <li class="flex gap-2"><span class="text-amber-600 font-bold">•</span><span><strong>Presentasi:</strong> Menyampaikan ide secara lisan dengan runtut dan percaya diri.</span></li>
+              <li class="flex gap-2"><span class="text-amber-600 font-bold">•</span><span><strong>Artefak Komputasional:</strong> Hasil karya digital yang informatif & bermakna.</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. LABORATORIUM SIMULASI INTERAKTIF ==================== -->
+    <section id="sec-simulasi" class="hidden fade-in space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-emerald-600">Langkah 3 • Eksplorasi Aktif</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Laboratorium Simulasi Interaktif</h2>
+          <p class="text-sm text-slate-600 mt-1">Ubah variabel di bawah ini dan amati langsung hubungan sebab-akibat pada setiap kasus.</p>
+        </div>
+        <button onclick="navigateTo('evaluasi')" class="self-start sm:self-auto px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold transition-colors">
+          Lanjut ke Kuis & Refleksi →
+        </button>
+      </div>
+
+      <!-- Sub-Tab untuk 3 Laboratorium -->
+      <div class="flex flex-wrap gap-2 bg-white p-2 rounded-2xl border border-slate-200 shadow-sm" role="tablist" aria-label="Pilih Laboratorium Simulasi">
+        <button id="tab-sim-a" onclick="switchSimTab('a')" role="tab" aria-selected="true" class="sim-tab flex-1 min-w-[170px] px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all">
+          🤝 Simulasi A: Kerja Kelompok
+        </button>
+        <button id="tab-sim-b" onclick="switchSimTab('b')" role="tab" aria-selected="false" class="sim-tab flex-1 min-w-[170px] px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all">
+          🧠 Simulasi B: Berpikir Komputasional
+        </button>
+        <button id="tab-sim-c" onclick="switchSimTab('c')" role="tab" aria-selected="false" class="sim-tab flex-1 min-w-[170px] px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all">
+          🎨 Simulasi C: Komunikasi Visual
+        </button>
+      </div>
+
+      <!-- ===== SIMULASI A: LAB PERENCANAAN KERJA KELOMPOK ===== -->
+      <div id="panel-sim-a" class="fade-in grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Panel Kontrol -->
+        <div class="lg:col-span-5 bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-5">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <h3 class="font-bold text-slate-900 text-lg">Kontrol Proyek Infografis</h3>
+              <p class="text-xs text-slate-500">Atur 4 variabel tim dan lihat dampaknya pada keberhasilan proyek.</p>
+            </div>
+          </div>
+
+          <div class="space-y-4">
+            <!-- Variabel 1 -->
+            <div>
+              <div class="flex justify-between text-xs sm:text-sm font-semibold mb-1.5">
+                <label for="simA-peran" class="text-slate-700">1. Kejelasan Pembagian Peran</label>
+                <span id="val-simA-peran" class="text-indigo-600 font-bold">50%</span>
+              </div>
+              <input id="simA-peran" type="range" min="0" max="100" value="50" class="w-full" oninput="updateSimA()" aria-label="Kejelasan Pembagian Peran" />
+            </div>
+
+            <!-- Variabel 2 -->
+            <div>
+              <div class="flex justify-between text-xs sm:text-sm font-semibold mb-1.5">
+                <label for="simA-komunikasi" class="text-slate-700">2. Kualitas Komunikasi & Diskusi</label>
+                <span id="val-simA-komunikasi" class="text-indigo-600 font-bold">50%</span>
+              </div>
+              <input id="simA-komunikasi" type="range" min="0" max="100" value="50" class="w-full" oninput="updateSimA()" aria-label="Kualitas Komunikasi dan Diskusi Tim" />
+            </div>
+
+            <!-- Variabel 3 -->
+            <div>
+              <label for="simA-alat" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1.5">3. Pemanfaatan Alat Kolaborasi Digital</label>
+              <select id="simA-alat" onchange="updateSimA()" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" aria-label="Pemanfaatan Alat Kolaborasi Digital">
+                <option value="0">Tidak Ada / Manual (Kertas & Lisan)</option>
+                <option value="1" selected>Grup Chat Saja</option>
+                <option value="2">Google Docs / Slides / Canva Bersama</option>
+              </select>
+            </div>
+
+            <!-- Variabel 4 -->
+            <div>
+              <div class="flex justify-between text-xs sm:text-sm font-semibold mb-1.5">
+                <label for="simA-jadwal" class="text-slate-700">4. Perencanaan Jadwal & Checkpoint</label>
+                <span id="val-simA-jadwal" class="text-indigo-600 font-bold">40%</span>
+              </div>
+              <input id="simA-jadwal" type="range" min="0" max="100" value="40" class="w-full" oninput="updateSimA()" aria-label="Perencanaan Jadwal dan Checkpoint" />
+            </div>
+          </div>
+
+          <div class="flex gap-2.5 pt-2">
+            <button onclick="resetSimA()" class="flex-1 px-4 py-2.5 rounded-xl border border-slate-300 hover:bg-slate-100 text-slate-700 text-xs sm:text-sm font-semibold transition-colors">
+              Reset
+            </button>
+            <button onclick="idealSimA()" class="flex-1 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold transition-colors shadow-sm">
+              ✨ Coba Skenario Ideal
+            </button>
+          </div>
+        </div>
+
+        <!-- Panel Visualisasi Langsung -->
+        <div class="lg:col-span-7 bg-white rounded-3xl p-6 border border-slate-200 shadow-sm flex flex-col justify-between space-y-6">
+          <div class="space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="font-bold text-slate-900 text-lg">Hasil Simulasi Tim</h3>
+              <span id="simA-status-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800">
+                Risiko Sedang
+              </span>
+            </div>
+
+            <!-- Meteran Keberhasilan Proyek -->
+            <div class="space-y-2">
+              <div class="flex justify-between items-baseline">
+                <span class="text-sm font-semibold text-slate-700">Skor Keberhasilan Proyek</span>
+                <span id="simA-score-text" class="text-2xl font-extrabold text-indigo-700">50%</span>
+              </div>
+              <div class="w-full h-4 bg-slate-100 rounded-full overflow-hidden border border-slate-200" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="simA-progress-wrap">
+                <div id="simA-bar" class="h-full bg-indigo-600 transition-all duration-300 rounded-full" style="width: 50%"></div>
+              </div>
+            </div>
+
+            <!-- Indikator Risiko Konflik / Keterlambatan -->
+            <div class="grid grid-cols-2 gap-3">
+              <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200">
+                <div class="text-[11px] font-semibold text-slate-500 uppercase">Risiko Konflik</div>
+                <div id="simA-konflik" class="text-sm sm:text-base font-bold text-amber-600 mt-0.5">Sedang</div>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200">
+                <div class="text-[11px] font-semibold text-slate-500 uppercase">Risiko Keterlambatan</div>
+                <div id="simA-telat" class="text-sm sm:text-base font-bold text-amber-600 mt-0.5">Sedang</div>
+              </div>
+            </div>
+
+            <!-- Diagram Alur Tim Sederhana (SVG/HTML) -->
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+              <div class="text-xs font-semibold text-slate-500 mb-3">Visualisasi Alur Kerja Kelompok</div>
+              <div class="flex items-center justify-between gap-2 text-center">
+                <div id="node-peran" class="flex-1 p-2.5 rounded-xl border-2 border-indigo-200 bg-white transition-all">
+                  <div class="text-lg">👥</div>
+                  <div class="text-[11px] font-bold text-slate-800 mt-1">Peran</div>
+                </div>
+                <div class="text-slate-400 font-bold" aria-hidden="true">→</div>
+                <div id="node-alat" class="flex-1 p-2.5 rounded-xl border-2 border-amber-200 bg-white transition-all">
+                  <div class="text-lg">☁️</div>
+                  <div class="text-[11px] font-bold text-slate-800 mt-1">Alat Digital</div>
+                </div>
+                <div class="text-slate-400 font-bold" aria-hidden="true">→</div>
+                <div id="node-jadwal" class="flex-1 p-2.5 rounded-xl border-2 border-slate-200 bg-white transition-all">
+                  <div class="text-lg">📅</div>
+                  <div class="text-[11px] font-bold text-slate-800 mt-1">Checkpoint</div>
+                </div>
+                <div class="text-slate-400 font-bold" aria-hidden="true">→</div>
+                <div id="node-hasil" class="flex-1 p-2.5 rounded-xl border-2 border-indigo-300 bg-indigo-50 transition-all">
+                  <div class="text-lg">🏆</div>
+                  <div class="text-[11px] font-bold text-indigo-900 mt-1">Infografis</div>
+                </div>
+              </div>
+              <p class="sr-only">Diagram alur menunjukkan hubungan berurutan dari Pembagian Peran, Alat Digital, Checkpoint Jadwal, hingga Hasil Infografis.</p>
+            </div>
+          </div>
+
+          <!-- Umpan Balik Sebab-Akibat -->
+          <div id="simA-feedback" class="p-4 rounded-2xl bg-indigo-50 border border-indigo-100 text-xs sm:text-sm text-indigo-950 leading-relaxed">
+            <strong>Umpan Balik Sebab-Akibat:</strong> Coba geser slider atau ganti alat kolaborasi untuk melihat mengapa skor keberhasilan naik atau turun.
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== SIMULASI B: LAB BERPIKIR KOMPUTASIONAL ===== -->
+      <div id="panel-sim-b" class="hidden fade-in grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Panel Kontrol -->
+        <div class="lg:col-span-5 bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-5">
+          <div>
+            <h3 class="font-bold text-slate-900 text-lg">Studi Kasus: Belajar vs Medsos</h3>
+            <p class="text-xs text-slate-500 mt-0.5">
+              Seorang pelajar kesulitan mengatur waktu belajar karena terlalu sering membuka media sosial. Aktifkan 4 pilar berpikir komputasional!
+            </p>
+          </div>
+
+          <!-- Sliders Waktu -->
+          <div class="space-y-3.5 bg-slate-50 p-4 rounded-2xl border border-slate-200">
+            <div>
+              <div class="flex justify-between text-xs sm:text-sm font-semibold mb-1">
+                <label for="simB-medsos" class="text-slate-700">Durasi Medsos per Hari</label>
+                <span id="val-simB-medsos" class="text-rose-600 font-bold">4 jam</span>
+              </div>
+              <input id="simB-medsos" type="range" min="1" max="6" value="4" class="w-full" oninput="updateSimB()" aria-label="Durasi Media Sosial per Hari" />
+            </div>
+            <div>
+              <div class="flex justify-between text-xs sm:text-sm font-semibold mb-1">
+                <label for="simB-belajar" class="text-slate-700">Target Belajar per Hari</label>
+                <span id="val-simB-belajar" class="text-emerald-600 font-bold">2 jam</span>
+              </div>
+              <input id="simB-belajar" type="range" min="1" max="4" value="2" class="w-full" oninput="updateSimB()" aria-label="Target Belajar per Hari" />
+            </div>
+          </div>
+
+          <!-- 4 Toggle Pilar Berpikir Komputasional -->
+          <div class="space-y-2.5">
+            <div class="text-xs font-bold text-slate-600 uppercase tracking-wider">Aktifkan Komponen Berpikir Komputasional:</div>
+
+            <label class="flex items-start gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors">
+              <input type="checkbox" id="ct-dekomposisi" onchange="updateSimB()" class="mt-1 w-4 h-4 accent-indigo-600 rounded" />
+              <div>
+                <div class="text-xs sm:text-sm font-bold text-slate-900">1. Dekomposisi</div>
+                <div class="text-[11px] text-slate-600">Memecah jadwal 24 jam menjadi blok Sekolah, Istirahat, Belajar, Medsos, & Tidur.</div>
+              </div>
+            </label>
+
+            <label class="flex items-start gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors">
+              <input type="checkbox" id="ct-pola" onchange="updateSimB()" class="mt-1 w-4 h-4 accent-indigo-600 rounded" />
+              <div>
+                <div class="text-xs sm:text-sm font-bold text-slate-900">2. Pengenalan Pola</div>
+                <div class="text-[11px] text-slate-600">Mendeteksi jam rawan distraksi (malam hari & notifikasi berulang).</div>
+              </div>
+            </label>
+
+            <label class="flex items-start gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors">
+              <input type="checkbox" id="ct-abstraksi" onchange="updateSimB()" class="mt-1 w-4 h-4 accent-indigo-600 rounded" />
+              <div>
+                <div class="text-xs sm:text-sm font-bold text-slate-900">3. Abstraksi (Mode Fokus)</div>
+                <div class="text-[11px] text-slate-600">Menyaring aplikasi prioritas belajar dan menonaktifkan notifikasi distraksi.</div>
+              </div>
+            </label>
+
+            <label class="flex items-start gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors">
+              <input type="checkbox" id="ct-algoritma" onchange="updateSimB()" class="mt-1 w-4 h-4 accent-indigo-600 rounded" />
+              <div>
+                <div class="text-xs sm:text-sm font-bold text-slate-900">4. Algoritma (Aturan JIKA → MAKA)</div>
+                <div class="text-[11px] text-slate-600">JIKA sudah belajar 45 menit, MAKA boleh istirahat cek medsos 10 menit.</div>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <!-- Panel Visualisasi Langsung -->
+        <div class="lg:col-span-7 bg-white rounded-3xl p-6 border border-slate-200 shadow-sm flex flex-col justify-between space-y-6">
+          <div class="space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="font-bold text-slate-900 text-lg">Alokasi Waktu 24 Jam & Skor Fokus</h3>
+              <span id="simB-rubrik-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-800">
+                Perlu Bimbingan
+              </span>
+            </div>
+
+            <!-- Stacked Bar 24 Jam -->
+            <div class="space-y-2.5">
+              <div class="w-full h-9 rounded-xl overflow-hidden flex border border-slate-200 shadow-inner" role="img" aria-label="Grafik alokasi waktu 24 jam harian">
+                <div id="bar-sekolah" class="bg-slate-500 h-full flex items-center justify-center text-[10px] font-bold text-white transition-all duration-300" style="width: 33.3%" title="Sekolah: 8 jam">Sekolah</div>
+                <div id="bar-tidur" class="bg-indigo-600 h-full flex items-center justify-center text-[10px] font-bold text-white transition-all duration-300" style="width: 33.3%" title="Tidur: 8 jam">Tidur</div>
+                <div id="bar-belajar" class="bg-emerald-500 h-full flex items-center justify-center text-[10px] font-bold text-white transition-all duration-300" style="width: 8.3%" title="Belajar">Belajar</div>
+                <div id="bar-medsos" class="bg-rose-500 h-full flex items-center justify-center text-[10px] font-bold text-white transition-all duration-300" style="width: 16.7%" title="Medsos">Medsos</div>
+                <div id="bar-istirahat" class="bg-amber-400 h-full flex items-center justify-center text-[10px] font-bold text-slate-900 transition-all duration-300" style="width: 8.4%" title="Istirahat/Lainnya">Lain</div>
+              </div>
+              <!-- Legenda -->
+              <div class="flex flex-wrap gap-3 text-[11px] text-slate-600 font-medium">
+                <span class="flex items-center gap-1.5"><i class="w-2.5 h-2.5 rounded-sm bg-slate-500 inline-block"></i>Sekolah (8j)</span>
+                <span class="flex items-center gap-1.5"><i class="w-2.5 h-2.5 rounded-sm bg-indigo-600 inline-block"></i>Tidur (8j)</span>
+                <span class="flex items-center gap-1.5"><i class="w-2.5 h-2.5 rounded-sm bg-emerald-500 inline-block"></i>Belajar (<span id="leg-belajar">2</span>j)</span>
+                <span class="flex items-center gap-1.5"><i class="w-2.5 h-2.5 rounded-sm bg-rose-500 inline-block"></i>Medsos (<span id="leg-medsos">4</span>j)</span>
+                <span class="flex items-center gap-1.5"><i class="w-2.5 h-2.5 rounded-sm bg-amber-400 inline-block"></i>Istirahat/Lain (<span id="leg-lain">2</span>j)</span>
+              </div>
+            </div>
+
+            <!-- Skor Keseimbangan & Fokus -->
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-4">
+              <div>
+                <div class="text-xs font-semibold text-slate-500 uppercase">Skor Keseimbangan & Fokus</div>
+                <div class="text-xs text-slate-600 mt-0.5">Sesuai rubrik AfL: Perlu Bimbingan • Mulai Berkembang • Berkembang • Sangat Berkembang</div>
+              </div>
+              <div id="simB-score" class="text-3xl font-extrabold text-indigo-700">30</div>
+            </div>
+
+            <!-- Aturan Algoritma Visual -->
+            <div id="simB-algo-box" class="p-4 rounded-2xl bg-emerald-50 border border-emerald-100 text-xs sm:text-sm text-emerald-950 leading-relaxed">
+              <strong>Status Strategi:</strong> Belum ada komponen berpikir komputasional yang diaktifkan. Aktifkan minimal 2–4 komponen untuk melihat peningkatan fokus!
+            </div>
+          </div>
+
+          <p class="text-[11px] text-slate-500 italic border-t border-slate-100 pt-3">
+            Catatan: Simulasi ini merupakan model pembelajaran sederhana untuk memahami konsep berpikir komputasional dalam kehidupan sehari-hari.
+          </p>
+        </div>
+      </div>
+
+      <!-- ===== SIMULASI C: LAB KOMUNIKASI VISUAL ===== -->
+      <div id="panel-sim-c" class="hidden fade-in grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Panel Kontrol -->
+        <div class="lg:col-span-5 bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-5">
+          <div>
+            <h3 class="font-bold text-slate-900 text-lg">Kontrol Desain Infografis</h3>
+            <p class="text-xs text-slate-500">Bandingkan hasil desain teks padat vs infografis visual yang efektif.</p>
+          </div>
+
+          <div class="space-y-4">
+            <!-- Kepadatan Teks -->
+            <div>
+              <label for="simC-teks" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1.5">1. Kepadatan Teks</label>
+              <select id="simC-teks" onchange="updateSimC()" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                <option value="padat" selected>Padat (Paragraf Panjang)</option>
+                <option value="seimbang">Seimbang (Poin-poin Ringkas)</option>
+                <option value="sedikit">Terlalu Sedikit (Hanya Judul)</option>
+              </select>
+            </div>
+
+            <!-- Hierarki Visual & Warna -->
+            <div>
+              <label for="simC-warna" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1.5">2. Hierarki Visual & Warna</label>
+              <select id="simC-warna" onchange="updateSimC()" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                <option value="rendah" selected>Kontras Rendah (Monoton / Pudar)</option>
+                <option value="seimbang">Seimbang (Kontras Jelas & Rapi)</option>
+                <option value="ramai">Terlalu Ramai (Warna Bertabrakan)</option>
+              </select>
+            </div>
+
+            <!-- Ikon / Visual Pendukung -->
+            <div>
+              <span class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1.5">3. Penggunaan Visual / Ikon Pendukung</span>
+              <div class="grid grid-cols-2 gap-2">
+                <button id="btn-ikon-on" onclick="setSimCIkon(true)" class="px-3 py-2.5 rounded-xl border text-xs sm:text-sm font-bold transition-all">
+                  ✅ Aktif
+                </button>
+                <button id="btn-ikon-off" onclick="setSimCIkon(false)" class="px-3 py-2.5 rounded-xl border text-xs sm:text-sm font-bold transition-all">
+                  ⛔ Nonaktif
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5">
+            <div class="flex justify-between items-center">
+              <span class="text-xs font-bold text-slate-600 uppercase">Skor Keterbacaan & Daya Tarik</span>
+              <span id="simC-score" class="text-xl font-extrabold text-amber-600">35%</span>
+            </div>
+            <div class="w-full h-3 bg-slate-200 rounded-full overflow-hidden">
+              <div id="simC-bar" class="h-full bg-amber-500 transition-all duration-300" style="width: 35%"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel Pratinjau Infografis Real-Time -->
+        <div class="lg:col-span-7 bg-white rounded-3xl p-6 border border-slate-200 shadow-sm flex flex-col justify-between space-y-5">
+          <div>
+            <div class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-3">Pratinjau Mini Infografis</div>
+            <div id="infografis-preview" class="rounded-2xl p-6 border-2 transition-all duration-300 bg-slate-100 border-slate-200 text-slate-500 min-h-[240px] flex flex-col justify-center">
+              <!-- Diisi dinamis oleh JS -->
+            </div>
+          </div>
+
+          <div id="simC-feedback" class="p-4 rounded-2xl bg-amber-50 border border-amber-100 text-xs sm:text-sm text-amber-950 leading-relaxed">
+            <strong>Umpan Balik Desain:</strong> Ubah kepadatan teks, warna, dan ikon untuk menemukan kombinasi infografis paling mudah dipahami pembaca!
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. KUIS FORMATIF & REFLEKSI DIRI (LKPD) ==================== -->
+    <section id="sec-evaluasi" class="hidden fade-in space-y-8">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Langkah 4 • Evaluasi & Refleksi</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Kuis Formatif & Refleksi Diri (LKPD)</h2>
+        <p class="text-sm text-slate-600 mt-1">Tidak ada data pribadi yang disimpan ke server. Semua hasil ditampilkan langsung di layar untuk belajar mandiri.</p>
+      </div>
+
+      <!-- Kuis 5 Soal Pilihan Ganda -->
+      <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
+          <div>
+            <h3 class="text-lg sm:text-xl font-bold text-slate-900">A. Kuis Diagnostik & Formatif (5 Soal)</h3>
+            <p class="text-xs text-slate-500">Kriteria Ketuntasan Tujuan Pembelajaran (KKTP): <strong>75</strong></p>
+          </div>
+          <div class="px-4 py-2 rounded-xl bg-indigo-50 border border-indigo-100 text-center">
+            <div class="text-[10px] font-bold text-indigo-600 uppercase">Skor Kamu</div>
+            <div id="quiz-score-display" class="text-xl font-extrabold text-indigo-900">0 / 100</div>
+          </div>
+        </div>
+
+        <div id="quiz-container" class="space-y-6">
+          <!-- Soal diisi oleh JS -->
+        </div>
+
+        <div id="quiz-summary" class="hidden p-5 rounded-2xl border text-sm font-medium leading-relaxed"></div>
+      </div>
+
+      <!-- Checklist Penilaian Diri (Self-Assessment) -->
+      <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-5">
+        <div>
+          <h3 class="text-lg sm:text-xl font-bold text-slate-900">B. Checklist Penilaian Diri (Self-Assessment)</h3>
+          <p class="text-xs text-slate-500">Beri tanda sesuai kondisimu setelah mempelajari Bab 1.</p>
+        </div>
+
+        <div id="self-assess-list" class="space-y-3">
+          <!-- Baris checklist diisi JS -->
+        </div>
+
+        <div id="self-assess-feedback" class="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-700">
+          Pilih <strong>Ya</strong> atau <strong>Perlu Latihan</strong> pada semua pernyataan untuk melihat ringkasan reflektif otomatis.
+        </div>
+      </div>
+
+      <!-- Exit Ticket / Refleksi Singkat -->
+      <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-5">
+        <div>
+          <h3 class="text-lg sm:text-xl font-bold text-slate-900">C. Catatan Refleksi Singkat (Exit Ticket)</h3>
+          <p class="text-xs text-slate-500">Tuliskan pemikiranmu sendiri. Cukup ditampilkan di layar untuk bahan refleksi pribadi atau diskusi kelas.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label for="ref-baru" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1.5">1. Satu hal baru apa yang kamu pelajari hari ini?</label>
+            <textarea id="ref-baru" rows="3" placeholder="Contoh: Saya baru sadar bahwa berpikir komputasional bisa dipakai untuk mengatur jadwal belajar..." class="w-full rounded-xl border border-slate-300 bg-slate-50 p-3 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+          </div>
+          <div>
+            <label for="ref-target" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1.5">2. Satu target pengembangan diri kamu ke depan?</label>
+            <textarea id="ref-target" rows="3" placeholder="Contoh: Saya akan lebih aktif menyampaikan pendapat saat diskusi kelompok..." class="w-full rounded-xl border border-slate-300 bg-slate-50 p-3 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+          </div>
+        </div>
+
+        <button onclick="showReflectionSummary()" class="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-indigo-700 text-white text-sm font-semibold transition-colors">
+          Tampilkan Ringkasan Refleksi
+        </button>
+
+        <div id="reflection-output" class="hidden p-5 rounded-2xl bg-indigo-50 border border-indigo-200 space-y-2 text-sm text-indigo-950"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 mt-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <div><strong>SMA Negeri 1 Delitua</strong> • Informatika Kelas X / Fase E (TP 2025/2026)</div>
+      <div>Penyusun: <strong>Sujatmiko Ginting, S.Kom</strong></div>
+    </div>
+  </footer>
+
+  <!-- Logika Interaktif JavaScript -->
+  <script>
+    // ==================== NAVIGASI UTAMA ====================
+    function navigateTo(sectionId) {
+      const sections = ['beranda', 'materi', 'simulasi', 'evaluasi'];
+      sections.forEach(id => {
+        const el = document.getElementById('sec-' + id);
+        if (el) el.classList.toggle('hidden', id !== sectionId);
+      });
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const isActive = btn.dataset.nav === sectionId;
+        if (isActive) {
+          btn.className = 'nav-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all whitespace-nowrap bg-indigo-600 text-white shadow-sm';
+        } else {
+          btn.className = 'nav-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all whitespace-nowrap text-slate-600 hover:bg-slate-100';
+        }
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ==================== PERTANYAAN PEMANTIK ====================
+    function answerPemantik(num, choice) {
+      const box = document.getElementById(`fb-pemantik-${num}`);
+      if (!box) return;
+      box.classList.remove('hidden', 'bg-emerald-50', 'text-emerald-900', 'border-emerald-200', 'bg-amber-50', 'text-amber-900', 'border-amber-200');
+      box.classList.add('border');
+
+      const feedback = {
+        1: {
+          ya: { ok: true, text: '✅ Tepat sekali! Alarm HP, aplikasi peta digital, hingga pesan singkat semuanya adalah bagian dari sistem & penerapan informatika di kehidupan sehari-hari.' },
+          tidak: { ok: false, text: '💡 Kurang tepat. Informatika tidak hanya ada di lab komputer. Aplikasi di ponsel dan sistem digital yang kamu pakai sejak bangun tidur juga termasuk informatika.' }
+        },
+        2: {
+          tidak: { ok: true, text: '✅ Benar! Coding hanyalah salah satu alat. Inti informatika juga mencakup berpikir komputasional, pengolahan data, kolaborasi tim, komunikasi, dan etika digital.' },
+          ya: { ok: false, text: '💡 Belum tepat. Jika hanya tentang coding, banyak masalah manusia tidak akan terselesaikan dengan baik. Informatika butuh kemampuan umum seperti berpikir kritis & kerja tim.' }
+        },
+        3: {
+          komputasi: { ok: true, text: '✅ Hebat! Kemampuan berpikir logis, memilah informasi yang benar, dan menyusun langkah solusi adalah bagian dari kemampuan umum yang sangat dibutuhkan.' },
+          asal: { ok: false, text: '💡 Hati-hati! Menyalin jawaban tanpa membaca ulang tidak melatih berpikir kritis dan berisiko mendapatkan informasi yang salah atau tidak relevan.' }
+        }
+      };
+
+      const res = feedback[num][choice];
+      box.textContent = res.text;
+      if (res.ok) {
+        box.classList.add('bg-emerald-50', 'text-emerald-900', 'border-emerald-200');
+      } else {
+        box.classList.add('bg-amber-50', 'text-amber-900', 'border-amber-200');
+      }
+    }
+
+    // ==================== SWITCH SUB-TAB SIMULASI ====================
+    function switchSimTab(tabKey) {
+      ['a', 'b', 'c'].forEach(k => {
+        const panel = document.getElementById(`panel-sim-${k}`);
+        const btn = document.getElementById(`tab-sim-${k}`);
+        const active = k === tabKey;
+        if (panel) panel.classList.toggle('hidden', !active);
+        if (btn) {
+          btn.setAttribute('aria-selected', active ? 'true' : 'false');
+          btn.className = active
+            ? 'sim-tab flex-1 min-w-[170px] px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all bg-indigo-600 text-white shadow-sm'
+            : 'sim-tab flex-1 min-w-[170px] px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:bg-slate-100';
+        }
+      });
+    }
+
+    // ==================== SIMULASI A: KERJA KELOMPOK ====================
+    function updateSimA() {
+      const peran = Number(document.getElementById('simA-peran').value);
+      const kom = Number(document.getElementById('simA-komunikasi').value);
+      const alatVal = Number(document.getElementById('simA-alat').value);
+      const jadwal = Number(document.getElementById('simA-jadwal').value);
+
+      document.getElementById('val-simA-peran').textContent = peran + '%';
+      document.getElementById('val-simA-komunikasi').textContent = kom + '%';
+      document.getElementById('val-simA-jadwal').textContent = jadwal + '%';
+
+      const alatScore = alatVal === 0 ? 15 : alatVal === 1 ? 55 : 100;
+      const total = Math.round(peran * 0.25 + kom * 0.25 + alatScore * 0.25 + jadwal * 0.25);
+
+      document.getElementById('simA-score-text').textContent = total + '%';
+      const bar = document.getElementById('simA-bar');
+      bar.style.width = total + '%';
+      document.getElementById('simA-progress-wrap').setAttribute('aria-valuenow', total);
+
+      const badge = document.getElementById('simA-status-badge');
+      const konflik = document.getElementById('simA-konflik');
+      const telat = document.getElementById('simA-telat');
+      const fb = document.getElementById('simA-feedback');
+
+      if (total >= 80) {
+        bar.className = 'h-full bg-emerald-500 transition-all duration-300 rounded-full';
+        badge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800';
+        badge.textContent = 'Sangat Efektif';
+      } else if (total >= 55) {
+        bar.className = 'h-full bg-amber-500 transition-all duration-300 rounded-full';
+        badge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800';
+        badge.textContent = 'Risiko Sedang';
+      } else {
+        bar.className = 'h-full bg-rose-500 transition-all duration-300 rounded-full';
+        badge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-800';
+        badge.textContent = 'Risiko Tinggi';
+      }
+
+      const kScore = (peran + kom) / 2;
+      konflik.textContent = kScore >= 75 ? 'Rendah' : kScore >= 45 ? 'Sedang' : 'Tinggi';
+      konflik.className = 'text-sm sm:text-base font-bold mt-0.5 ' + (kScore >= 75 ? 'text-emerald-600' : kScore >= 45 ? 'text-amber-600' : 'text-rose-600');
+
+      const tScore = (jadwal + alatScore) / 2;
+      telat.textContent = tScore >= 75 ? 'Rendah' : tScore >= 45 ? 'Sedang' : 'Tinggi';
+      telat.className = 'text-sm sm:text-base font-bold mt-0.5 ' + (tScore >= 75 ? 'text-emerald-600' : tScore >= 45 ? 'text-amber-600' : 'text-rose-600');
+
+      // Highlight nodes
+      const setNode = (id, val) => {
+        const el = document.getElementById(id);
+        el.className = 'flex-1 p-2.5 rounded-xl border-2 transition-all ' +
+          (val >= 75 ? 'border-emerald-400 bg-emerald-50' : val >= 45 ? 'border-amber-300 bg-amber-50' : 'border-rose-300 bg-rose-50');
+      };
+      setNode('node-peran', peran);
+      setNode('node-alat', alatScore);
+      setNode('node-jadwal', jadwal);
+      setNode('node-hasil', total);
+
+      // Cause-effect feedback
+      let reasons = [];
+      if (peran < 50) reasons.push('pembagian peran belum jelas sehingga rawan tumpang tindih tugas');
+      if (kom < 50) reasons.push('komunikasi tim lemah memicu miskomunikasi');
+      if (alatVal === 0) reasons.push('tidak ada alat kolaborasi digital membuat file sulit digabung');
+      if (alatVal === 1) reasons.push('grup chat saja membuat revisi infografis mudah tenggelam');
+      if (jadwal < 50) reasons.push('checkpoint jadwal kurang rapi sehingga rawan terlambat');
+
+      if (reasons.length === 0) {
+        fb.className = 'p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-xs sm:text-sm text-emerald-950 leading-relaxed';
+        fb.innerHTML = '<strong>Kerja Tim Optimal!</strong> Karena peran jelas, komunikasi aktif, jadwal terpantau, dan memakai alat kolaborasi digital (Google Docs/Slides/Canva), proyek infografis selesai tepat waktu dengan kualitas terbaik.';
+      } else {
+        fb.className = 'p-4 rounded-2xl bg-amber-50 border border-amber-200 text-xs sm:text-sm text-amber-950 leading-relaxed';
+        fb.innerHTML = `<strong>Analisis Sebab-Akibat:</strong> Skor proyek tertahan karena ${reasons.join('; ')}. Coba tingkatkan aspek tersebut atau klik <em>"Coba Skenario Ideal"</em>.`;
+      }
+    }
+
+    function resetSimA() {
+      document.getElementById('simA-peran').value = 50;
+      document.getElementById('simA-komunikasi').value = 50;
+      document.getElementById('simA-alat').value = 1;
+      document.getElementById('simA-jadwal').value = 40;
+      updateSimA();
+    }
+
+    function idealSimA() {
+      document.getElementById('simA-peran').value = 95;
+      document.getElementById('simA-komunikasi').value = 90;
+      document.getElementById('simA-alat').value = 2;
+      document.getElementById('simA-jadwal').value = 90;
+      updateSimA();
+    }
+
+    // ==================== SIMULASI B: BERPIKIR KOMPUTASIONAL ====================
+    function updateSimB() {
+      const medsos = Number(document.getElementById('simB-medsos').value);
+      const belajar = Number(document.getElementById('simB-belajar').value);
+      const d = document.getElementById('ct-dekomposisi').checked;
+      const p = document.getElementById('ct-pola').checked;
+      const a = document.getElementById('ct-abstraksi').checked;
+      const al = document.getElementById('ct-algoritma').checked;
+
+      document.getElementById('val-simB-medsos').textContent = medsos + ' jam';
+      document.getElementById('val-simB-belajar').textContent = belajar + ' jam';
+
+      const sekolah = 8;
+      const tidur = 8;
+      // If all clamped to 24h
+      let sisa = 24 - sekolah - tidur - belajar - medsos;
+      if (sisa < 0) sisa = 0;
+
+      document.getElementById('bar-sekolah').style.width = (sekolah / 24 * 100) + '%';
+      document.getElementById('bar-tidur').style.width = (tidur / 24 * 100) + '%';
+      document.getElementById('bar-belajar').style.width = (belajar / 24 * 100) + '%';
+      document.getElementById('bar-medsos').style.width = (medsos / 24 * 100) + '%';
+      document.getElementById('bar-istirahat').style.width = (sisa / 24 * 100) + '%';
+
+      document.getElementById('leg-belajar').textContent = belajar;
+      document.getElementById('leg-medsos').textContent = medsos;
+      document.getElementById('leg-lain').textContent = sisa;
+
+      const activeCount = [d, p, a, al].filter(Boolean).length;
+      let score = activeCount * 18; // max 72 from CT pillars
+      score += (belajar >= 2 ? 18 : 8);
+      score += (medsos <= 2 ? 15 : medsos <= 3 ? 8 : 0);
+      if (score > 100) score = 100;
+
+      document.getElementById('simB-score').textContent = score;
+
+      const badge = document.getElementById('simB-rubrik-badge');
+      const algoBox = document.getElementById('simB-algo-box');
+
+      if (score >= 85) {
+        badge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800';
+        badge.textContent = 'Sangat Berkembang';
+      } else if (score >= 65) {
+        badge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-indigo-100 text-indigo-800';
+        badge.textContent = 'Berkembang';
+      } else if (score >= 40) {
+        badge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800';
+        badge.textContent = 'Mulai Berkembang';
+      } else {
+        badge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-800';
+        badge.textContent = 'Perlu Bimbingan';
+      }
+
+      if (activeCount === 0) {
+        algoBox.className = 'p-4 rounded-2xl bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-700 leading-relaxed';
+        algoBox.innerHTML = '<strong>Status Strategi:</strong> Belum ada komponen berpikir komputasional yang diaktifkan. Aktifkan Dekomposisi, Pengenalan Pola, Abstraksi, atau Algoritma untuk mengatur distraksi media sosial.';
+      } else if (al) {
+        algoBox.className = 'p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-xs sm:text-sm text-emerald-950 leading-relaxed';
+        algoBox.innerHTML = `<strong>Algoritma Aktif (${activeCount}/4 pilar):</strong> <code>JIKA</code> target belajar (${belajar} jam) dibagi sesi 45 menit selesai, <code>MAKA</code> boleh istirahat membuka medsos 10 menit. Saat ini durasi medsosmu <strong>${medsos} jam/hari</strong>.`;
+      } else {
+        algoBox.className = 'p-4 rounded-2xl bg-indigo-50 border border-indigo-200 text-xs sm:text-sm text-indigo-950 leading-relaxed';
+        algoBox.innerHTML = `<strong>Strategi Berjalan (${activeCount}/4 pilar):</strong> Kamu sudah mulai mengendalikan distraksi. Tambahkan pilar <strong>Algoritma</strong> agar memiliki aturan <code>JIKA → MAKA</code> yang konsisten setiap hari.`;
+      }
+    }
+
+    // ==================== SIMULASI C: KOMUNIKASI VISUAL ====================
+    let simCIkonAktif = false;
+
+    function setSimCIkon(isActive) {
+      simCIkonAktif = isActive;
+      const onBtn = document.getElementById('btn-ikon-on');
+      const offBtn = document.getElementById('btn-ikon-off');
+      onBtn.className = isActive
+        ? 'px-3 py-2.5 rounded-xl border-2 border-emerald-500 bg-emerald-50 text-emerald-800 text-xs sm:text-sm font-bold transition-all'
+        : 'px-3 py-2.5 rounded-xl border border-slate-200 bg-white text-slate-600 text-xs sm:text-sm font-semibold transition-all';
+      offBtn.className = !isActive
+        ? 'px-3 py-2.5 rounded-xl border-2 border-slate-700 bg-slate-100 text-slate-900 text-xs sm:text-sm font-bold transition-all'
+        : 'px-3 py-2.5 rounded-xl border border-slate-200 bg-white text-slate-600 text-xs sm:text-sm font-semibold transition-all';
+      updateSimC();
+    }
+
+    function updateSimC() {
+      const teks = document.getElementById('simC-teks').value;
+      const warna = document.getElementById('simC-warna').value;
+      const preview = document.getElementById('infografis-preview');
+      const fb = document.getElementById('simC-feedback');
+
+      let score = 20;
+      if (teks === 'seimbang') score += 35;
+      else if (teks === 'sedikit') score += 10;
+
+      if (warna === 'seimbang') score += 30;
+      else if (warna === 'ramai') score += 5;
+
+      if (simCIkonAktif) score += 15;
+      if (score > 100) score = 100;
+
+      document.getElementById('simC-score').textContent = score + '%';
+      const bar = document.getElementById('simC-bar');
+      bar.style.width = score + '%';
+      bar.className = 'h-full transition-all duration-300 ' +
+        (score >= 80 ? 'bg-emerald-500' : score >= 50 ? 'bg-amber-500' : 'bg-rose-500');
+
+      // Style Preview Card
+      if (warna === 'rendah') {
+        preview.className = 'rounded-2xl p-6 border-2 transition-all duration-300 bg-slate-100 border-slate-200 text-slate-400 min-h-[240px] flex flex-col justify-center';
+      } else if (warna === 'seimbang') {
+        preview.className = 'rounded-2xl p-6 border-2 transition-all duration-300 bg-gradient-to-br from-indigo-50 via-white to-emerald-50 border-indigo-200 text-slate-800 shadow-sm min-h-[240px] flex flex-col justify-center';
+      } else {
+        preview.className = 'rounded-2xl p-6 border-4 transition-all duration-300 bg-gradient-to-r from-fuchsia-500 via-yellow-300 to-cyan-400 border-red-600 text-purple-900 min-h-[240px] flex flex-col justify-center';
+      }
+
+      const ic1 = simCIkonAktif ? '🎯 ' : '';
+      const ic2 = simCIkonAktif ? '⏱️ ' : '';
+      const ic3 = simCIkonAktif ? '📝 ' : '';
+
+      if (teks === 'padat') {
+        preview.innerHTML = `
+          <h4 class="font-bold text-base mb-2">${simCIkonAktif ? '📚 ' : ''}Cara Belajar Efektif untuk Pelajar SMA</h4>
+          <p class="text-xs leading-relaxed">
+            Untuk dapat belajar secara efektif di rumah maupun di sekolah, peserta didik perlu terlebih dahulu menentukan tujuan belajar harian yang jelas sebelum membuka buku atau perangkat digital. Setelah itu, pelajar sangat disarankan membagi waktu belajar menjadi beberapa sesi pendek dengan diselingi istirahat singkat agar konsentrasi tidak menurun, serta mencatat poin-poin penting dengan kata-kata sendiri untuk memperkuat daya ingat jangka panjang dan menghindari kebiasaan menghafal tanpa memahami konsep dasarnya.
+          </p>`;
+      } else if (teks === 'seimbang') {
+        preview.innerHTML = `
+          <h4 class="font-extrabold text-lg sm:text-xl mb-4 text-center">${simCIkonAktif ? '🚀 ' : ''}3 Cara Belajar Efektif</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-center">
+            <div class="p-3 rounded-xl bg-white/80 border border-slate-200/80 shadow-xs">
+              <div class="text-lg font-bold">${ic1}Tentukan Tujuan</div>
+              <div class="text-[11px] mt-1">Tulis 1–2 target utama setiap sesi.</div>
+            </div>
+            <div class="p-3 rounded-xl bg-white/80 border border-slate-200/80 shadow-xs">
+              <div class="text-lg font-bold">${ic2}Atur Fokus</div>
+              <div class="text-[11px] mt-1">Belajar 45 menit, istirahat 10 menit.</div>
+            </div>
+            <div class="p-3 rounded-xl bg-white/80 border border-slate-200/80 shadow-xs">
+              <div class="text-lg font-bold">${ic3}Catat Ulang</div>
+              <div class="text-[11px] mt-1">Rangkum dengan kata-katamu sendiri.</div>
+            </div>
+          </div>`;
+      } else {
+        preview.innerHTML = `
+          <div class="text-center space-y-2">
+            <h4 class="font-extrabold text-2xl">${simCIkonAktif ? '✨ ' : ''}BELAJAR EFEKTIF</h4>
+            <p class="text-xs opacity-75">Ayo semangat belajar setiap hari!</p>
+          </div>`;
+      }
+
+      if (score >= 90) {
+        fb.className = 'p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-xs sm:text-sm text-emerald-950 leading-relaxed';
+        fb.innerHTML = '<strong>Desain Sangat Efektif!</strong> Kombinasi poin ringkas, hierarki warna seimbang, dan ikon pendukung membuat infografis mudah dipindai dan langsung dipahami pembaca.';
+      } else {
+        fb.className = 'p-4 rounded-2xl bg-amber-50 border border-amber-200 text-xs sm:text-sm text-amber-950 leading-relaxed';
+        fb.innerHTML = '<strong>Saran Perbaikan:</strong> Infografis ideal memiliki <em>teks seimbang</em> (bukan paragraf panjang), <em>warna kontras yang rapi</em>, dan <em>ikon pendukung</em> untuk memperjelas pesan.';
+      }
+    }
+
+    // ==================== KUIS FORMATIF (5 SOAL) ====================
+    const quizData = [
+      {
+        q: 'Informatika adalah ilmu yang mempelajari tentang ...',
+        options: [
+          'A. penggunaan komputer saja',
+          'B. pengolahan data dan informasi secara sistematis dengan bantuan teknologi',
+          'C. cara memperbaiki perangkat keras',
+          'D. penggunaan media sosial'
+        ],
+        correct: 1,
+        explain: 'Informatika berfokus pada pengolahan data menjadi informasi secara sistematis dengan memanfaatkan teknologi komputasi.'
+      },
+      {
+        q: 'Contoh penerapan informatika dalam kehidupan sehari-hari adalah ...',
+        options: [
+          'A. membaca buku tulis',
+          'B. menulis di papan tulis',
+          'C. menggunakan aplikasi peta digital',
+          'D. menggambar manual'
+        ],
+        correct: 2,
+        explain: 'Aplikasi peta digital mengolah data lokasi dan lalu lintas secara real-time untuk memberikan rute terbaik.'
+      },
+      {
+        q: 'Manakah yang termasuk contoh DATA?',
+        options: [
+          'A. kesimpulan nilai ujian',
+          'B. grafik hasil survei',
+          'C. daftar nilai siswa',
+          'D. keputusan guru'
+        ],
+        correct: 2,
+        explain: 'Daftar nilai siswa adalah fakta mentah (data) sebelum diolah menjadi grafik, kesimpulan, atau keputusan (informasi).'
+      },
+      {
+        q: 'Kemampuan berpikir kritis dalam informatika ditunjukkan dengan ...',
+        options: [
+          'A. menyalin jawaban dari internet',
+          'B. mengikuti instruksi tanpa bertanya',
+          'C. menganalisis masalah dan mencari solusi terbaik',
+          'D. menghafal istilah teknologi'
+        ],
+        correct: 2,
+        explain: 'Berpikir kritis berarti menganalisis akar masalah, mengevaluasi informasi, dan memilih solusi paling logis.'
+      },
+      {
+        q: 'Perhatikan urutan pola berikut: 2, 4, 6, 8, ... Angka berikutnya adalah ...',
+        options: ['A. 9', 'B. 10', 'C. 11', 'D. 12'],
+        correct: 1,
+        explain: 'Ini adalah pengenalan pola bilangan genap dengan selisih +2, sehingga angka berikutnya adalah 8 + 2 = 10.'
+      }
+    ];
+
+    const userAnswers = {};
+
+    function renderQuiz() {
+      const container = document.getElementById('quiz-container');
+      container.innerHTML = quizData.map((item, idx) => `
+        <div class="p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+          <div class="font-bold text-slate-900 text-sm sm:text-base">${idx + 1}. ${item.q}</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            ${item.options.map((opt, oIdx) => `
+              <button
+                id="q-${idx}-o-${oIdx}"
+                onclick="selectAnswer(${idx}, ${oIdx})"
+                class="text-left px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white hover:border-indigo-400 text-xs sm:text-sm font-medium transition-all"
+              >${opt}</button>
+            `).join('')}
+          </div>
+          <div id="q-fb-${idx}" class="hidden p-3 rounded-xl text-xs leading-relaxed"></div>
+        </div>
+      `).join('');
+    }
+
+    function selectAnswer(qIdx, oIdx) {
+      userAnswers[qIdx] = oIdx;
+      const item = quizData[qIdx];
+      const isRight = oIdx === item.correct;
+
+      item.options.forEach((_, idx) => {
+        const btn = document.getElementById(`q-${qIdx}-o-${idx}`);
+        btn.className = 'text-left px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm font-medium transition-all ';
+        if (idx === oIdx) {
+          btn.className += isRight
+            ? 'border-emerald-500 bg-emerald-50 text-emerald-900 font-bold'
+            : 'border-rose-500 bg-rose-50 text-rose-900 font-bold';
+        } else {
+          btn.className += 'border-slate-200 bg-white text-slate-600 hover:border-indigo-300';
+        }
+      });
+
+      const fb = document.getElementById(`q-fb-${qIdx}`);
+      fb.classList.remove('hidden', 'bg-emerald-50', 'text-emerald-900', 'border-emerald-200', 'bg-rose-50', 'text-rose-900', 'border-rose-200');
+      fb.classList.add('border');
+      if (isRight) {
+        fb.classList.add('bg-emerald-50', 'text-emerald-900', 'border-emerald-200');
+        fb.innerHTML = `✅ <strong>Benar!</strong> ${item.explain}`;
+      } else {
+        fb.classList.add('bg-rose-50', 'text-rose-900', 'border-rose-200');
+        fb.innerHTML = `❌ <strong>Kurang tepat.</strong> ${item.explain}`;
+      }
+
+      // Hitung skor
+      let correctCount = 0;
+      quizData.forEach((q, idx) => {
+        if (userAnswers[idx] === q.correct) correctCount++;
+      });
+      const score = correctCount * 20;
+      document.getElementById('quiz-score-display').textContent = `${score} / 100`;
+
+      if (Object.keys(userAnswers).length === quizData.length) {
+        const sum = document.getElementById('quiz-summary');
+        sum.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-200', 'text-emerald-950', 'bg-amber-50', 'border-amber-200', 'text-amber-950');
+        if (score >= 75) {
+          sum.classList.add('bg-emerald-50', 'border-emerald-200', 'text-emerald-950');
+          sum.innerHTML = `🎉 <strong>Tuntas (KKTP: 75)!</strong> Skor akhir kamu <strong>${score}</strong>. Pemahamanmu tentang konsep dasar informatika dan kemampuan umum sudah sangat baik!`;
+        } else {
+          sum.classList.add('bg-amber-50', 'border-amber-200', 'text-amber-950');
+          sum.innerHTML = `💪 <strong>Belum Tuntas (KKTP: 75).</strong> Skor akhir kamu <strong>${score}</strong>. Kamu bisa meninjau kembali penjelasan pada soal yang salah atau mengulang eksplorasi di Lab Simulasi.`;
+        }
+      }
+    }
+
+    // ==================== CHECKLIST PENILAIAN DIRI ====================
+    const selfAssessItems = [
+      'Saya mampu menjelaskan pengertian informatika dengan kata-kata sendiri',
+      'Saya dapat menghubungkan informatika dengan kemampuan berpikir kritis',
+      'Saya aktif bertanya atau menyampaikan pendapat saat diskusi',
+      'Saya bekerja sama dengan baik dalam kelompok',
+      'Saya menggunakan teknologi secara bijak dan bertanggung jawab'
+    ];
+    const selfAssessState = {};
+
+    function renderSelfAssess() {
+      const container = document.getElementById('self-assess-list');
+      container.innerHTML = selfAssessItems.map((text, idx) => `
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 rounded-2xl bg-slate-50 border border-slate-200">
+          <div class="text-xs sm:text-sm font-medium text-slate-800">${idx + 1}. ${text}</div>
+          <div class="flex gap-2 shrink-0">
+            <button id="sa-${idx}-ya" onclick="setSelfAssess(${idx}, 'ya')" class="px-3.5 py-1.5 rounded-xl border border-slate-300 bg-white text-xs font-bold transition-all">Ya</button>
+            <button id="sa-${idx}-latihan" onclick="setSelfAssess(${idx}, 'latihan')" class="px-3.5 py-1.5 rounded-xl border border-slate-300 bg-white text-xs font-bold transition-all">Perlu Latihan</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function setSelfAssess(idx, val) {
+      selfAssessState[idx] = val;
+      const yaBtn = document.getElementById(`sa-${idx}-ya`);
+      const latBtn = document.getElementById(`sa-${idx}-latihan`);
+
+      yaBtn.className = val === 'ya'
+        ? 'px-3.5 py-1.5 rounded-xl border-2 border-emerald-500 bg-emerald-50 text-emerald-800 text-xs font-bold transition-all'
+        : 'px-3.5 py-1.5 rounded-xl border border-slate-300 bg-white text-slate-600 text-xs font-semibold transition-all';
+      latBtn.className = val === 'latihan'
+        ? 'px-3.5 py-1.5 rounded-xl border-2 border-amber-500 bg-amber-50 text-amber-800 text-xs font-bold transition-all'
+        : 'px-3.5 py-1.5 rounded-xl border border-slate-300 bg-white text-slate-600 text-xs font-semibold transition-all';
+
+      const done = Object.keys(selfAssessState).length;
+      if (done === selfAssessItems.length) {
+        const yaCount = Object.values(selfAssessState).filter(v => v === 'ya').length;
+        const fb = document.getElementById('self-assess-feedback');
+        fb.className = 'p-4 rounded-2xl bg-indigo-50 border border-indigo-200 text-xs sm:text-sm text-indigo-950';
+        fb.innerHTML = `<strong>Ringkasan Reflektif:</strong> Kamu memilih <strong>"Ya" pada ${yaCount} dari 5</strong> aspek dan <strong>"Perlu Latihan" pada ${5 - yaCount} aspek</strong>. Terus pertahankan kekuatanmu dan jadikan aspek yang perlu latihan sebagai target di proyek berikutnya!`;
+      }
+    }
+
+    // ==================== EXIT TICKET / REFLEKSI ====================
+    function showReflectionSummary() {
+      const baru = document.getElementById('ref-baru').value.trim();
+      const target = document.getElementById('ref-target').value.trim();
+      const out = document.getElementById('reflection-output');
+      out.classList.remove('hidden');
+
+      out.innerHTML = `
+        <div class="font-bold text-indigo-900 text-base">📌 Ringkasan Refleksi Kamu</div>
+        <p><strong>Hal baru yang dipelajari:</strong> ${baru ? escapeHtml(baru) : '<em class="text-slate-500">Belum diisi.</em>'}</p>
+        <p><strong>Target pengembangan diri:</strong> ${target ? escapeHtml(target) : '<em class="text-slate-500">Belum diisi.</em>'}</p>
+        <p class="text-[11px] text-indigo-700 pt-1">Catatan ini hanya ditampilkan sementara di layar dan tidak dikirim ke server.</p>
+      `;
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    // ==================== INISIALISASI ====================
+    window.addEventListener('DOMContentLoaded', () => {
+      navigateTo('beranda');
+      switchSimTab('a');
+      updateSimA();
+      updateSimB();
+      setSimCIkon(false);
+      renderQuiz();
+      renderSelfAssess();
+    });
+  </script>
+</body>
+</html>
